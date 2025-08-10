@@ -1,0 +1,51 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+## Project Description doc
+Real-Time Inventory and Order Management System.docx
+
+## Database setup scripts
+database-setup.sql
+quick-database-setup.sql
+spring-security-schema.sql
+spring-security-data.sql
+setup-spring-security-db.sql
+
+## Postman collection
+Postman-Collection.json
+
+## Postman environment
+Postman-Environment.json
+
+

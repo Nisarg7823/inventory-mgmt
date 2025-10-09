@@ -10,11 +10,11 @@ Your Spring Boot application uses **JWT (JSON Web Token) authentication**, which
 
 ## Step-by-Step Testing Guide
 
-### 🔧 **Setup**
+### **Setup**
 
 Make sure your application is running on `http://localhost:8080` (or your configured port).
 
-### 📝 **Step 1: Test Public Endpoint (No Auth Required)**
+### **Step 1: Test Public Endpoint (No Auth Required)**
 
 **Request:**
 ```http
@@ -31,7 +31,7 @@ GET http://localhost:8080/test
 
 ---
 
-### 🔐 **Step 2: Login to Get JWT Token**
+### **Step 2: Login to Get JWT Token**
 
 **Request:**
 ```http
@@ -53,11 +53,11 @@ Content-Type: application/json
 }
 ```
 
-**⚠️ IMPORTANT:** Copy the `jwtToken` value - you'll need it for protected endpoints!
+**IMPORTANT:** Copy the `jwtToken` value - you'll need it for protected endpoints!
 
 ---
 
-### 🔒 **Step 3: Access Protected Endpoints**
+### **Step 3: Access Protected Endpoints**
 
 For any protected endpoint, you need to include the JWT token in the **Authorization header**.
 
@@ -92,7 +92,7 @@ Authorization: Bearer YOUR_JWT_TOKEN_HERE
 
 ---
 
-## 🎯 **Common Postman Configuration**
+## **Common Postman Configuration**
 
 ### Method 1: Manual Headers
 For each request, add to **Headers** tab:
@@ -109,7 +109,7 @@ For each request, add to **Headers** tab:
 
 ---
 
-## 📊 **Available Endpoints**
+## **Available Endpoints**
 
 ### **Public Endpoints (No Auth Required):**
 - `GET /test` - Test endpoint
@@ -125,7 +125,7 @@ For each request, add to **Headers** tab:
 
 ---
 
-## 🚨 **Troubleshooting Common Issues**
+## **Troubleshooting Common Issues**
 
 ### 1. **"Unauthorized" Error**
 **Cause:** Missing or invalid JWT token
@@ -150,7 +150,7 @@ For each request, add to **Headers** tab:
 
 ---
 
-## 📋 **Postman Collection Examples**
+## **Postman Collection Examples**
 
 ### Login Request
 ```json
@@ -204,7 +204,7 @@ For each request, add to **Headers** tab:
 
 ---
 
-## 🔄 **Quick Test Workflow**
+## **Quick Test Workflow**
 
 1. **Test public endpoint:** `GET /test`
 2. **Login:** `POST /signin` with admin credentials
@@ -213,4 +213,13 @@ For each request, add to **Headers** tab:
 5. **Access your APIs:** Use JWT token for all protected endpoints
 
 **Remember:** Include `Bearer ` (with space) before the token in the Authorization header!
+
+
+
+
+
+
+
+
+
 

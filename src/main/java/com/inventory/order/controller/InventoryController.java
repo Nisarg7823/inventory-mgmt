@@ -4,6 +4,8 @@ import com.inventory.order.model.InventoryMovement;
 import com.inventory.order.model.Product;
 import com.inventory.order.repository.InventoryMovementRepository;
 import com.inventory.order.repository.ProductRepository;
+import org.hibernate.type.descriptor.java.ObjectJavaType;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -39,7 +41,7 @@ public class InventoryController {
         return ResponseEntity.ok(result);
     }
 
-    // GET /inventory/{productId} → Check stock for a specific product
+    // Check stock for a specific product
     @GetMapping("/{productId}")
     public ResponseEntity<?> getInventoryForProduct(@PathVariable UUID productId) {
         return productRepository.findById(productId)
@@ -55,7 +57,7 @@ public class InventoryController {
                 .orElseGet(() -> ResponseEntity.status(404).body(Map.of("error", "Product not found")));
     }
 
-    // POST /inventory/reorder → Trigger a reorder for low-stock items
+    // Trigger a reorder for low-stock items
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/reorder")
     public ResponseEntity<?> triggerReorder() {
@@ -114,4 +116,44 @@ public class InventoryController {
 
         return ResponseEntity.ok(Map.of("message", "Inventory adjusted", "newStock", newQty));
     }
+
+//    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/low-stock")
+    public ResponseEntity<?> getLowStockInventory(){
+        try{
+            List<Product> lowStock = productRepository.findAll().stream()
+                    .filter(p -> p.getReorderLevel() != null && p.getStockQuantity() != null && p.getStockQuantity() <= p.getReorderLevel())
+                    .collect(Collectors.toList());
+
+
+            List<HashMap<String, Object>> ret = new ArrayList<>();
+            for (Product product: lowStock){
+                HashMap<String, Object> lowQty = new HashMap<>();
+                lowQty.put("id", product.getId());
+                lowQty.put("name", product.getName());
+                lowQty.put("sku", product.getSku());
+                lowQty.put("stockQuantity", product.getStockQuantity());
+                lowQty.put("reorderLevel", product.getReorderLevel());
+                lowQty.put("lowStock", product.getReorderLevel() != null && product.getStockQuantity() != null && product.getStockQuantity() <= product.getReorderLevel());
+
+                ret.add(lowQty);
+            }
+            return ResponseEntity.ok(ret);
+
+        }
+        catch (Exception e){
+            HashMap<String, String> error = new HashMap<>();
+            error.put("Error", "Error occured while fetching data." );
+            error.put("message", e.getMessage());
+            return ResponseEntity.internalServerError().body(error);
+        }
+    }
 }
+
+// TODO: Add these endpoints to the project
+// GET /inventory/low-stock — below reorder level --> DONE
+// GET /inventory/valuation — total stock value
+// POST /inventory/reserve and /inventory/release — stock reservation for carts/orders
+// POST /inventory/transfer — move between warehouseLocations
+// POST /inventory/cycle-count — record counts (adjust deltas)
+// GET /inventory/movements — filter by productId,reason,dateRange,page,size

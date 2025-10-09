@@ -67,3 +67,11 @@ public class ProductController {
         return ResponseEntity.ok(Map.of("message", "Product deleted successfully"));
     }
 }
+
+// TODO: Add these endpoints to the project
+// GET /products/search — query,sku,name,priceMin,priceMax,page,size,sort
+// GET /products/sku/{sku} — quick lookup
+// POST /products/bulk — bulk create/update
+// POST /products/{id}/images — upload media
+// PATCH /products/{id}/price — price update endpoint
+// GET /products/export and POST /products/import — CSV

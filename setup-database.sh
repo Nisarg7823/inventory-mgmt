@@ -14,7 +14,7 @@ mysql -h"$MYSQL_HOST" -P"$MYSQL_PORT" -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" < setu
 
 if [ $? -eq 0 ]; then
     echo
-    echo "✅ Database setup completed successfully!"
+    echo "Database setup completed successfully!"
     echo
     echo "Database: inventory-mgmt"
     echo "Tables created:"
@@ -31,7 +31,7 @@ if [ $? -eq 0 ]; then
     echo
 else
     echo
-    echo "❌ Database setup failed!"
+    echo "Database setup failed!"
     echo "Please check your MySQL connection and credentials."
     echo
 fi

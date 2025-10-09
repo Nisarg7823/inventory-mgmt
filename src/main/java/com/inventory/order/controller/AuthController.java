@@ -22,8 +22,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
-@CrossOrigin(origins = "*", maxAge = 3600)
-@RequestMapping("/")
+@RequestMapping("/auth")
 public class AuthController {
 
     @Autowired
@@ -32,7 +31,7 @@ public class AuthController {
     @Autowired
     JwtUtils jwtUtils;
 
-    @PostMapping("/signin")
+    @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody Users loginRequest) {
         try {
             Authentication authentication = authenticationManager.authenticate(
@@ -55,7 +54,7 @@ public class AuthController {
                     roles,
                     jwt
             ));
-            
+
         } catch (BadCredentialsException e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("error", "Invalid credentials");
@@ -88,3 +87,11 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 }
+
+
+// TODO: Add these endpoints to the project
+// POST /signin/refresh — refresh JWT
+// POST /password/forgot — request reset
+// POST /password/reset — confirm reset
+// POST /2fa/enable and /2fa/verify — two‑factor auth
+// POST /email/verify — verify email after change/registration

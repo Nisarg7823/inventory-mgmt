@@ -8,6 +8,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -49,7 +50,7 @@ public class SecurityConfig {
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authorizeRequests ->
                 authorizeRequests.requestMatchers("/h2-console/**").permitAll()
-                        .requestMatchers("/signin").permitAll()
+                        .requestMatchers("/auth/login").permitAll()
                         .requestMatchers("/test").permitAll()
                         .requestMatchers("/api/user/register").permitAll()
                         .anyRequest().authenticated());
@@ -62,6 +63,7 @@ public class SecurityConfig {
                         .sameOrigin()
                 )
         );
+        http.cors(Customizer.withDefaults());
         http.csrf(csrf -> csrf.disable());
         http.addFilterBefore(authenticationJwtTokenFilter(),
                 UsernamePasswordAuthenticationFilter.class);
@@ -80,16 +82,16 @@ public class SecurityConfig {
         return args -> {
             try {
                 JdbcUserDetailsManager manager = (JdbcUserDetailsManager) userDetailsService;
-                
+
                 // Check if admin user already exists
                 if (!manager.userExists("admin")) {
                     UserDetails admin = User.withUsername("admin")
-                            .password(passwordEncoder().encode("admin"))
+                            .password(passwordEncoder().encode("admin123"))
                             .roles("ADMIN")
                             .build();
                     manager.createUser(admin);
                 }
-                
+
                 // Check if test user already exists
                 if (!manager.userExists("user1")) {
                     UserDetails user1 = User.withUsername("user1")
@@ -98,9 +100,9 @@ public class SecurityConfig {
                             .build();
                     manager.createUser(user1);
                 }
-                
+
                 System.out.println("Success: User initialization completed successfully!");
-                
+
             } catch (Exception e) {
                 System.err.println("Error:  User initialization skipped - users may already exist or tables not ready: " + e.getMessage());
             }

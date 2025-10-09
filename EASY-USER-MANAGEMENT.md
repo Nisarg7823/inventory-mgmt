@@ -1,10 +1,10 @@
 # Easy User Management - No JWT Configuration Required!
 
-## 🎉 **Yes! You can create users without configuring JWT yourself!**
+## **Yes! You can create users without configuring JWT yourself!**
 
 I've created easy-to-use endpoints that handle all the JWT and security configuration automatically. You just need to make simple API calls.
 
-## 🚀 **Quick User Creation Methods**
+## **Quick User Creation Methods**
 
 ### **Method 1: Self-Registration (Public - No Auth Required)**
 
@@ -31,7 +31,7 @@ Content-Type: application/json
 }
 ```
 
-**✅ That's it! The user can now login and get JWT tokens automatically.**
+**That's it! The user can now login and get JWT tokens automatically.**
 
 ---
 
@@ -94,7 +94,7 @@ Content-Type: application/json
 
 ---
 
-## 🔐 **How Users Login (Automatic JWT)**
+## **How Users Login (Automatic JWT)**
 
 Once a user is created, they login normally and get JWT automatically:
 
@@ -117,11 +117,11 @@ Content-Type: application/json
 }
 ```
 
-**✅ No JWT configuration needed - it's all automatic!**
+**No JWT configuration needed - it's all automatic!**
 
 ---
 
-## 👤 **User Self-Management**
+## **User Self-Management**
 
 ### **View Profile:**
 ```http
@@ -143,7 +143,7 @@ Content-Type: application/json
 
 ---
 
-## 🛠️ **Admin User Management**
+## **Admin User Management**
 
 ### **Delete User:**
 ```http
@@ -165,7 +165,7 @@ Content-Type: application/json
 
 ---
 
-## 📋 **Complete Testing Workflow**
+## **Complete Testing Workflow**
 
 ### **1. Create a New User (No Auth Required):**
 ```bash
@@ -190,7 +190,7 @@ curl -X GET http://localhost:8080/api/user/profile \
 
 ---
 
-## 🎯 **Available Endpoints Summary**
+## **Available Endpoints Summary**
 
 ### **Public (No Auth Required):**
 - `POST /api/user/register` - Anyone can create account
@@ -210,14 +210,23 @@ curl -X GET http://localhost:8080/api/user/profile \
 
 ---
 
-## ✨ **Key Benefits**
+## **Key Benefits**
 
-1. **🚫 No JWT Configuration Required** - Everything is handled automatically
-2. **🔐 Secure** - Uses Spring Security best practices
-3. **🎭 Role-Based** - Supports USER and ADMIN roles
-4. **🔄 Self-Service** - Users can register themselves
-5. **👨‍💼 Admin Control** - Admins can manage all users
-6. **🛡️ Password Security** - Automatic BCrypt hashing
+1. **No JWT Configuration Required** - Everything is handled automatically
+2. **Secure** - Uses Spring Security best practices
+3. **Role-Based** - Supports USER and ADMIN roles
+4. **Self-Service** - Users can register themselves
+5. **Admin Control** - Admins can manage all users
+6. **Password Security** - Automatic BCrypt hashing
 
 **Bottom Line:** Users just need to know the API endpoints and can create accounts, login, and use the system without any JWT configuration on their part!
+
+
+
+
+
+
+
+
+
 

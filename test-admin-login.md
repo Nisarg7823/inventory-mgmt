@@ -59,7 +59,7 @@ GET http://localhost:8080/test
 ### **2. Check database connection:**
 Look for these lines in your application logs:
 ```
-✅ User initialization completed successfully!
+User initialization completed successfully!
 ```
 
 ### **3. Test user creation:**
@@ -73,7 +73,7 @@ Content-Type: application/json
 }
 ```
 
-## 🎯 **Most Likely Solution**
+## **Most Likely Solution**
 
 **Try these credentials:**
 1. **Username:** `admin` **Password:** `adminPass`
@@ -84,7 +84,7 @@ Content-Type: application/json
 2. Restart your Spring Boot application
 3. Check application logs for user creation messages
 
-## 🚀 **Quick Test Commands**
+## **Quick Test Commands**
 
 ### **Curl Command:**
 ```bash
@@ -98,7 +98,7 @@ curl -X POST http://localhost:8080/signin \
 Invoke-RestMethod -Uri "http://localhost:8080/signin" -Method POST -Headers @{"Content-Type"="application/json"} -Body '{"username": "admin", "password": "adminPass"}'
 ```
 
-## 📝 **Next Steps After Login**
+## **Next Steps After Login**
 
 Once you get the JWT token, test admin access:
 ```http
@@ -118,4 +118,13 @@ Content-Type: application/json
     "role": "USER"
 }
 ```
+
+
+
+
+
+
+
+
+
 

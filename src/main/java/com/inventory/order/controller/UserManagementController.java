@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/user")
@@ -81,6 +82,13 @@ public class UserManagementController {
     @GetMapping("/users")
     public ResponseEntity<?> getAllUsers() {
         return ResponseEntity.ok(userProfileRepository.findAll());
+    }
+
+    @GetMapping("/role/{username}")
+    public ResponseEntity<?> getUserRole(@PathVariable String username){
+        UserDetails userDetails = userDetailsManager.loadUserByUsername(username);
+//        UserDetails updatedUser = User.withUserDetails(userDetails).roles(userDetails.clone().toUpperCase()).build();
+        return ResponseEntity.ok(userDetails.getAuthorities());
     }
 
     @GetMapping("/id/{username}")
@@ -187,3 +195,9 @@ public class UserManagementController {
     }
 }
 
+// TODO: Add these endpoints to the project
+// GET /me — current user + profile (alias of /profile)
+// PUT /preferences — save UI/settings
+// PUT /email — change email (requires re‑verify)
+// POST /avatar — upload profile image
+// GET /activities — recent actions/audit for user

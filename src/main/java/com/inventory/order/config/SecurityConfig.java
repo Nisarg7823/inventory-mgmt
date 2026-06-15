@@ -1,6 +1,5 @@
 package com.inventory.order.config;
 
-
 import com.inventory.order.auth.AuthEntryPointJwt;
 import com.inventory.order.auth.AuthTokenFilter;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,26 +7,22 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.provisioning.JdbcUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import javax.sql.DataSource;
-
-import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
@@ -47,25 +42,27 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(authorizeRequests ->
-                authorizeRequests.requestMatchers("/h2-console/**").permitAll()
-                        .requestMatchers("/signin").permitAll()
-                        .requestMatchers("/test").permitAll()
-                        .requestMatchers("/api/user/register").permitAll()
-                        .anyRequest().authenticated());
-        http.sessionManagement(
-                session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-        );
-        http.exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler));
-        http.headers(headers -> headers
-                .frameOptions(frameOptions -> frameOptions
-                        .sameOrigin()
-                )
-        );
-        http.csrf(csrf -> csrf.disable());
-        http.addFilterBefore(authenticationJwtTokenFilter(),
-                UsernamePasswordAuthenticationFilter.class);
-
+        http
+            .cors(Customizer.withDefaults())   // applies CorsConfig
+            .csrf(csrf -> csrf.disable())
+            .sessionManagement(session ->
+                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .exceptionHandling(ex ->
+                    ex.authenticationEntryPoint(unauthorizedHandler))
+            .headers(headers ->
+                    headers.frameOptions(frame -> frame.sameOrigin()))
+            .authorizeHttpRequests(auth -> auth
+                    // Public endpoints — no token needed
+                    .requestMatchers("/signin").permitAll()
+                    .requestMatchers("/api/auth/login").permitAll()   // alias
+                    .requestMatchers("/api/user/register").permitAll()
+                    .requestMatchers("/test").permitAll()
+                    .requestMatchers("/h2-console/**").permitAll()
+                    // Everything else requires a valid JWT
+                    .anyRequest().authenticated()
+            )
+            .addFilterBefore(authenticationJwtTokenFilter(),
+                    UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
@@ -80,8 +77,6 @@ public class SecurityConfig {
         return args -> {
             try {
                 JdbcUserDetailsManager manager = (JdbcUserDetailsManager) userDetailsService;
-                
-                // Check if admin user already exists
                 if (!manager.userExists("admin")) {
                     UserDetails admin = User.withUsername("admin")
                             .password(passwordEncoder().encode("admin"))
@@ -89,8 +84,6 @@ public class SecurityConfig {
                             .build();
                     manager.createUser(admin);
                 }
-                
-                // Check if test user already exists
                 if (!manager.userExists("user1")) {
                     UserDetails user1 = User.withUsername("user1")
                             .password(passwordEncoder().encode("password1"))
@@ -98,17 +91,15 @@ public class SecurityConfig {
                             .build();
                     manager.createUser(user1);
                 }
-                
-                System.out.println("Success: User initialization completed successfully!");
-                
+                System.out.println("✅ User initialization completed.");
             } catch (Exception e) {
-                System.err.println("Error:  User initialization skipped - users may already exist or tables not ready: " + e.getMessage());
+                System.err.println("⚠️  User initialization skipped: " + e.getMessage());
             }
         };
     }
 
     @Bean
-    public PasswordEncoder passwordEncoder(){
+    public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 

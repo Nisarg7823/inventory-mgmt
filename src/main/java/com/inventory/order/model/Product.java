@@ -2,6 +2,7 @@ package com.inventory.order.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -22,6 +23,7 @@ public class Product {
     @Column(nullable = false, unique = true)
     private String sku;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false)
@@ -32,6 +34,25 @@ public class Product {
 
     private String warehouseLocation;
 
-    // Reorder level threshold for low-stock detection
     private Integer reorderLevel;
+
+    private String category;
+
+    @Version
+    private Long version; // optimistic locking — prevents overselling under concurrent requests
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        if (createdAt == null) createdAt = LocalDateTime.now();
+        if (updatedAt == null) updatedAt = LocalDateTime.now();
+        if (stockQuantity == null) stockQuantity = 0;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }

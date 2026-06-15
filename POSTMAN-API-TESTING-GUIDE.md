@@ -40,7 +40,7 @@ Content-Type: application/json
 
 {
     "username": "admin",
-    "password": "adminPass"
+    "password": "admin123"
 }
 ```
 
@@ -138,7 +138,7 @@ For each request, add to **Headers** tab:
 **Cause:** Wrong username/password
 **Solution:** Use default credentials:
 - Username: `admin`
-- Password: `adminPass`
+- Password: `admin123`
 
 ### 3. **"Token expired" Error**
 **Cause:** JWT token expired (24 hours)

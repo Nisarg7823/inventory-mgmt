@@ -22,27 +22,24 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
-@CrossOrigin(origins = "*", maxAge = 3600)
-@RequestMapping("/")
 public class AuthController {
 
-    @Autowired
-    AuthenticationManager authenticationManager;
+    @Autowired AuthenticationManager authenticationManager;
+    @Autowired JwtUtils jwtUtils;
 
-    @Autowired
-    JwtUtils jwtUtils;
-
-    @PostMapping("/signin")
+    /**
+     * POST /signin  (original)
+     * POST /api/auth/login  (frontend default path)
+     * Both accept: { "username": "...", "password": "..." }
+     */
+    @PostMapping({"/signin", "/api/auth/login"})
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody Users loginRequest) {
         try {
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            loginRequest.getUsername(),
-                            loginRequest.getPassword())
-            );
+                            loginRequest.getUsername(), loginRequest.getPassword()));
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
-            
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
             String jwt = jwtUtils.generateTokenFromUsername(userDetails);
 
@@ -50,41 +47,34 @@ public class AuthController {
                     .map(item -> item.getAuthority())
                     .collect(Collectors.toList());
 
-            return ResponseEntity.ok(new LoginResponse(
-                    userDetails.getUsername(),
-                    roles,
-                    jwt
-            ));
-            
+            return ResponseEntity.ok(new LoginResponse(userDetails.getUsername(), roles, jwt));
+
         } catch (BadCredentialsException e) {
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("error", "Invalid credentials");
-            errorResponse.put("message", "Username or password is incorrect");
-            errorResponse.put("status", 401);
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
-            
+            Map<String, Object> err = new HashMap<>();
+            err.put("error", "Invalid credentials");
+            err.put("message", "Username or password is incorrect");
+            err.put("status", 401);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(err);
         } catch (AuthenticationException e) {
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("error", "Authentication failed");
-            errorResponse.put("message", e.getMessage());
-            errorResponse.put("status", 401);
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errorResponse);
+            Map<String, Object> err = new HashMap<>();
+            err.put("error", "Authentication failed");
+            err.put("message", e.getMessage());
+            err.put("status", 401);
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(err);
         }
     }
 
     @GetMapping("/test")
     public ResponseEntity<?> testEndpoint() {
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Public endpoint - no authentication required");
-        response.put("timestamp", java.time.LocalDateTime.now().toString());
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(Map.of(
+                "message", "Public endpoint - no authentication required",
+                "timestamp", java.time.LocalDateTime.now().toString()));
     }
 
     @GetMapping("/api/test-protected")
-    public ResponseEntity<?> testProtectedEndpoint() {
-        Map<String, String> response = new HashMap<>();
-        response.put("message", "Protected endpoint - authentication required");
-        response.put("timestamp", java.time.LocalDateTime.now().toString());
-        return ResponseEntity.ok(response);
+    public ResponseEntity<?> testProtected() {
+        return ResponseEntity.ok(Map.of(
+                "message", "Protected endpoint - you are authenticated",
+                "timestamp", java.time.LocalDateTime.now().toString()));
     }
 }

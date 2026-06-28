@@ -21,14 +21,32 @@ public class Payment {
     private UUID orderId;
 
     @Column(nullable = false)
-    private String status; // SUCCESS, FAILED
+    private String status; // PENDING, SUCCESS, FAILED
 
     @Column(nullable = false)
-    private String paymentMethod; // e.g., CREDIT_CARD, UPI, etc.
+    private String paymentMethod; // CREDIT_CARD, DEBIT_CARD, UPI, NET_BANKING, CASH
 
     @Column(nullable = false, unique = true)
     private String transactionReference;
 
+    private Double amount;
+
+    private String failureReason;
+
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        if (createdAt == null) createdAt = LocalDateTime.now();
+        if (updatedAt == null) updatedAt = LocalDateTime.now();
+        if (status == null) status = "PENDING";
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 }

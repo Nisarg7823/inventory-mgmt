@@ -40,10 +40,11 @@ public class OrderService {
     @Transactional
     public OrderResponse createOrder(CreateOrderRequest request, String actingUser) {
         List<CreateOrderRequest.OrderItemRequest> items = request.getItems();
-
+        System.out.println(items);
         // 1. Validate all products exist and have sufficient stock
         List<Product> products = new ArrayList<>();
         for (CreateOrderRequest.OrderItemRequest itemReq : items) {
+            System.out.println(itemReq.getProductId());
             Product product = productRepository.findById(itemReq.getProductId())
                     .orElseThrow(() -> new EntityNotFoundException(
                             "Product not found: " + itemReq.getProductId()));

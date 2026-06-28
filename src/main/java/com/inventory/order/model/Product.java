@@ -5,6 +5,10 @@ import lombok.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
+
 @Entity
 @Table(name = "products")
 @Data
@@ -15,6 +19,9 @@ public class Product {
 
     @Id
     @GeneratedValue
+    @UuidGenerator
+    @JdbcTypeCode(SqlTypes.CHAR) // 🔥 THIS FIXES YOUR BUG
+    @Column(length = 36, updatable = false, nullable = false)
     private UUID id;
 
     @Column(nullable = false)
@@ -39,7 +46,7 @@ public class Product {
     private String category;
 
     @Version
-    private Long version; // optimistic locking — prevents overselling under concurrent requests
+    private Long version;
 
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

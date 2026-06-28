@@ -2,6 +2,9 @@ package com.inventory.order.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +19,7 @@ import java.util.UUID;
 public class Order {
 
     @Id
+    @JdbcTypeCode(SqlTypes.CHAR)
     @GeneratedValue
     private UUID id;
 

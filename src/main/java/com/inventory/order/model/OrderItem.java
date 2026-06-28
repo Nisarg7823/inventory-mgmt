@@ -2,6 +2,9 @@ package com.inventory.order.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import java.util.UUID;
 
 @Entity
@@ -14,6 +17,7 @@ public class OrderItem {
 
     @Id
     @GeneratedValue
+    @JdbcTypeCode(SqlTypes.CHAR)
     private UUID id;
 
     @ManyToOne
@@ -21,6 +25,7 @@ public class OrderItem {
     private Order order;
 
     @Column(nullable = false)
+    @JdbcTypeCode(SqlTypes.CHAR)
     private UUID productId;
 
     @Column(nullable = false)

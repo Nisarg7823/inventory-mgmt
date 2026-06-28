@@ -20,7 +20,7 @@ public class Product {
     @Id
     @GeneratedValue
     @UuidGenerator
-    @JdbcTypeCode(SqlTypes.CHAR) // 🔥 THIS FIXES YOUR BUG
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(length = 36, updatable = false, nullable = false)
     private UUID id;
 
